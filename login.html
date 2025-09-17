@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - BookWorm Haven</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(to right, #f3e7e9, #e3eeff);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        animation: fadeIn 1s ease-in;
+      }
+
+      main {
+        background-color: white;
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 400px;
+        animation: slideIn 1s ease-out;
+        position: relative;
+      }
+
+      h1 {
+        text-align: center;
+        margin-bottom: 30px;
+        color: #4b0082;
+      }
+
+      form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      label {
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 5px;
+      }
+
+      input {
+        padding: 10px;
+        font-size: 1rem;
+        border: 2px solid #ccc;
+        border-radius: 8px;
+        transition: 0.3s ease;
+        outline: none;
+        width: 100%;
+      }
+
+      input:focus {
+        border-color: #4b0082;
+        box-shadow: 0 0 10px rgba(75, 0, 130, 0.3);
+        transform: scale(1.02);
+      }
+
+      a {
+        display: inline-block;
+        text-align: center;
+        margin-top: 20px;
+        color: #4b0082;
+        font-weight: bold;
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+
+      a:hover {
+        color: #6a0dad;
+        text-decoration: underline;
+      }
+
+      /* Emoji styles */
+      .emoji {
+        font-size: 2.5rem;
+        position: absolute;
+        top: -20px;
+        right: 20px;
+        transition: transform 0.3s ease;
+        pointer-events: none;
+      }
+
+      /* Animations */
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateY(-50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 500px) {
+        main {
+          padding: 30px 20px;
+        }
+        h1 {
+          font-size: 1.5rem;
+        }
+        .emoji {
+          font-size: 2rem;
+          top: -10px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <main>
+      <h1>Login to Your Account</h1>
+
+      <!-- 🙈 Emoji container -->
+      <div class="emoji" id="emoji">🙈</div>
+
+      <form>
+        <div>
+          <label for="username">Username:</label>
+          <input type="text" name="username" id="username" />
+        </div>
+
+        <div>
+          <label for="password">Password:</label>
+          <input type="password" name="password" id="password" />
+        </div>
+      </form>
+
+      <p>
+        <a href="index.html">⬅ Back to Home</a>
+      </p>
+    </main>
+
+    <!-- 👁 JavaScript for emoji reaction -->
+    <script>
+      const passwordInput = document.getElementById("password");
+      const emoji = document.getElementById("emoji");
+
+      passwordInput.addEventListener("input", () => {
+        if (passwordInput.value.length > 0) {
+          emoji.textContent = "🙈"; // Covered eyes while typing
+        } else {
+          emoji.textContent = "👀"; // Open eyes when empty
+        }
+      });
+    </script>
+  </body>
+</html>

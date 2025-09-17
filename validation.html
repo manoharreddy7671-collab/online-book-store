@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Registration Page Validation</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .container {
+        background-color: white;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        width: 100%;
+        max-width: 500px;
+        animation: fadeIn 1s ease;
+      }
+
+      h2 {
+        text-align: center;
+        color: #444;
+        margin-bottom: 25px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 6px;
+        color: #555;
+        font-weight: bold;
+      }
+
+      input[type="text"],
+      input[type="password"],
+      input[type="email"] {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 20px;
+        border: 2px solid #ddd;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+      }
+
+      input[type="text"]:focus,
+      input[type="password"]:focus,
+      input[type="email"]:focus {
+        border-color: #a6c1ee;
+        outline: none;
+        box-shadow: 0 0 5px #a6c1ee;
+      }
+
+      .gender-group {
+        margin-bottom: 20px;
+      }
+
+      .gender-group input {
+        margin-right: 5px;
+      }
+
+      .buttons {
+        text-align: center;
+      }
+
+      input[type="submit"],
+      input[type="reset"] {
+        padding: 10px 20px;
+        font-size: 16px;
+        margin: 10px;
+        border: none;
+        border-radius: 5px;
+        background-color: #6a11cb;
+        background-image: linear-gradient(315deg, #6a11cb 0%, #2575fc 74%);
+        color: white;
+        cursor: pointer;
+        transition: transform 0.3s ease, background 0.3s ease;
+      }
+
+      input[type="submit"]:hover,
+      input[type="reset"]:hover {
+        transform: scale(1.05);
+        background-image: linear-gradient(315deg, #2575fc 0%, #6a11cb 74%);
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+
+    <script>
+      function UnameValidation() {
+        var fname = regform.fname.value;
+        var splchar = "!@#$%^&*()+=-[]\\';,./{}|\":<>?~";
+        if (fname.length < 6) {
+          alert("First name must have at least 6 characters");
+          return false;
+        }
+        for (var i = 0; i < fname.length; i++) {
+          if (splchar.indexOf(fname.charAt(i)) !== -1) {
+            alert("First name should not have any special characters");
+            return false;
+          }
+        }
+      }
+
+      function pwdvalidation() {
+        var pw = regform.pwd.value;
+        var cpw = regform.cpwd.value;
+        if (pw.length < 6) {
+          alert("Password must contain at least 6 characters");
+          return false;
+        }
+        if (pw !== cpw) {
+          alert("Passwords do not match");
+          return false;
+        }
+        alert("Password validation successful");
+      }
+
+      function emailvalidation() {
+        var emailid = regform.email.value;
+        if (emailid.indexOf("@") == -1 || emailid.indexOf(".") == -1) {
+          alert("Email is invalid");
+          return false;
+        }
+        if (
+          emailid.indexOf("@") == 0 ||
+          emailid.indexOf(".") == 0 ||
+          emailid.indexOf("@") > emailid.indexOf(".")
+        ) {
+          alert("Given email id is invalid");
+          return false;
+        }
+        alert("Email is valid");
+      }
+
+      function phnovalidation() {
+        var ph = regform.phno.value;
+        if (ph.length == 10) {
+          if (isNaN(ph)) {
+            alert("It is not a valid phone number");
+            return false;
+          } else {
+            alert("It is a valid phone number");
+          }
+        } else {
+          alert("Please enter a valid 10-digit phone number");
+          return false;
+        }
+      }
+    </script>
+  </head>
+
+  <body>
+    <div class="container">
+      <h2>Online Registration Form</h2>
+      <form name="regform" action="Login.html" method="post">
+        <label for="fname">First Name</label>
+        <input
+          type="text"
+          name="fname"
+          maxlength="20"
+          onblur="UnameValidation()"
+        />
+
+        <label for="lname">Last Name</label>
+        <input type="text" name="lname" maxlength="20" />
+
+        <label for="pwd">Password</label>
+        <input type="password" name="pwd" maxlength="20" />
+
+        <label for="cpwd">Confirm Password</label>
+        <input
+          type="password"
+          name="cpwd"
+          maxlength="20"
+          onblur="pwdvalidation()"
+        />
+
+        <div class="gender-group">
+          <label>Gender</label>
+          <input type="radio" name="gender" value="male" /> Male
+          <input type="radio" name="gender" value="female" /> Female
+        </div>
+
+        <label for="email">Email ID</label>
+        <input
+          type="text"
+          name="email"
+          maxlength="40"
+          onblur="emailvalidation()"
+        />
+
+        <label for="phno">Phone Number</label>
+        <input
+          type="text"
+          name="phno"
+          maxlength="10"
+          onblur="phnovalidation()"
+        />
+
+        <div class="buttons">
+          <input type="submit" value="SUBMIT" />
+          <input type="reset" value="RESET" />
+        </div>
+      </form>
+    </div>
+  </body>
+</html>

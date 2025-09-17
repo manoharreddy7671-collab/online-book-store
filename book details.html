@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>You Are the Best Wife - Book Details</title>
+    <style>
+      /* Global Styles */
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #fdfbfb, #ebedee);
+        color: #333;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 40px 20px;
+      }
+
+      a {
+        text-decoration: none;
+        color: #3498db;
+        font-weight: bold;
+        margin-bottom: 10px;
+        align-self: flex-start;
+        transition: color 0.3s;
+      }
+
+      a:hover {
+        color: #2c3e50;
+      }
+
+      h1 {
+        font-size: 2.5rem;
+        color: #2c3e50;
+        margin-bottom: 20px;
+        text-align: center;
+        animation: fadeIn 1s ease-in-out;
+      }
+
+      .book-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        max-width: 900px;
+        background-color: white;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        transition: transform 0.3s ease;
+      }
+
+      .book-container:hover {
+        transform: scale(1.01);
+      }
+
+      .book-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .book-details {
+        padding: 30px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      h2 {
+        font-size: 1.8rem;
+        margin-bottom: 15px;
+        color: #444;
+      }
+
+      p {
+        font-size: 1.1rem;
+        margin: 8px 0;
+      }
+
+      button {
+        margin-top: 20px;
+        padding: 12px 24px;
+        font-size: 1rem;
+        border: none;
+        background-color: #3498db;
+        color: white;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      button:hover {
+        background-color: #2c3e50;
+        transform: scale(1.05);
+      }
+
+      @keyframes fadeIn {
+        0% {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .book-container {
+          grid-template-columns: 1fr;
+        }
+
+        .book-image img {
+          height: 300px;
+        }
+
+        .book-details {
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a href="catalogue.html">&larr; Back to Catalogue</a>
+    <h1>You Are the Best Wife</h1>
+
+    <div class="book-container">
+      <div class="book-image">
+        <img
+          src="data:image/jpeg;base64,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"
+          alt="Book Cover"
+        />
+      </div>
+
+      <div class="book-details">
+        <h2>Details</h2>
+        <p><strong>Author:</strong> Ajay Pandey</p>
+        <p><strong>Price:</strong> ₹100</p>
+        <p>
+          <strong>Description:</strong> The great love story of resilience,
+          connection, and emotion.
+        </p>
+        <button>Add to Cart</button>
+      </div>
+    </div>
+  </body>
+</html>

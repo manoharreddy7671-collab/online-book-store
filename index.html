@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BookWorm Haven - Home</title>
+
+    <style>
+      /* Reset default browser styles */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(to right, #f9f9f9, #f0f0ff);
+        color: #333;
+        line-height: 1.6;
+        padding: 20px;
+        animation: fadeIn 1s ease-in;
+      }
+
+      header {
+        background-color: #4b0082;
+        color: white;
+        padding: 20px;
+        border-radius: 8px;
+        text-align: center;
+        animation: slideDown 1s ease-out;
+      }
+
+      header h1 {
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+      }
+
+      nav a {
+        color: #fff;
+        text-decoration: none;
+        margin: 0 10px;
+        font-weight: bold;
+        position: relative;
+      }
+
+      nav a::after {
+        content: "";
+        display: block;
+        height: 2px;
+        width: 0;
+        background: #fff;
+        transition: width 0.3s;
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+      }
+
+      nav a:hover::after {
+        width: 100%;
+      }
+
+      main {
+        margin-top: 40px;
+        text-align: center;
+        animation: fadeIn 2s ease-in;
+      }
+
+      main h2 {
+        font-size: 2rem;
+        margin-bottom: 15px;
+        color: #4b0082;
+      }
+
+      main p {
+        font-size: 1.2rem;
+        color: #555;
+      }
+
+      /* Animations */
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes slideDown {
+        from {
+          transform: translateY(-100%);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      /* Responsive */
+      @media (max-width: 600px) {
+        header h1 {
+          font-size: 1.8rem;
+        }
+
+        nav a {
+          display: block;
+          margin: 10px 0;
+        }
+
+        main h2 {
+          font-size: 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>BookWorm Haven</h1>
+      <nav>
+        <a href="login.html">Login</a> | <a href="register.html">Register</a> |
+        <a href="catalogue.html">Catalogue</a>
+        <a href = "profile.html"> profile</a>
+      </nav>
+    </header>
+    <main>
+      <h2>Welcome to our Online Bookstore!</h2>
+      <p>Find your next favorite book from our vast collection.</p>
+    </main>
+  </body>
+</html>
